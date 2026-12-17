@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>window-frost: ice that grows on your page</title>
+<meta name="description" content="Frost creeps across the window. Wipe it off with your cursor and it grows back. One small JavaScript file, no dependencies.">
+<meta name="theme-color" content="#0b1526">
+<meta property="og:title" content="window-frost">
+<meta property="og:description" content="Frost creeps across the window. Wipe it off and it grows back.">
+<meta property="og:image" content="https://nikitachernenky.github.io/window-frost/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0b1526;color:#eef4ff;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+body{display:flex;flex-direction:column}
+#glass{position:relative;flex:1;min-height:380px;overflow:hidden;touch-action:none;cursor:grab}
+#glass:active{cursor:grabbing}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+.bar{position:absolute;background:linear-gradient(90deg,#2a1c14,#4b3326 45%,#35241a);pointer-events:none;z-index:2;box-shadow:0 3px 14px rgba(0,0,0,.55)}
+.bar.v{top:0;bottom:0;left:calc(50% - 8px);width:16px}
+.bar.h{left:0;right:0;top:38%;height:14px;background:linear-gradient(#4b3326,#35241a 60%,#22160f)}
+.frame{position:absolute;inset:0;border:16px solid #3b281d;pointer-events:none;z-index:3;box-shadow:inset 0 0 26px rgba(0,0,0,.7)}
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;padding:16px 24px;background:#1b120d;z-index:4}
+h1{margin:0;font-size:19px}
+footer p{margin:0;color:#cbbcb1;flex:1 1 240px}
+label{display:flex;align-items:center;gap:12px;font-variant-numeric:tabular-nums}
+input{width:150px;accent-color:#9fd4ff}
+output{min-width:58px}
+button{font:inherit;color:#eef4ff;background:#3b281d;border:1px solid #6b4c3a;border-radius:8px;padding:8px 14px;cursor:pointer}
+button:hover{background:#4b3326}
+a{color:#a9d8ff}
+:focus-visible{outline:2px solid #a9d8ff;outline-offset:3px}
+</style>
+</head>
+<body>
+<main id="glass" aria-label="A frosty window looking out on a snowy farmyard at night">
+  <svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070d1e"/><stop offset=".55" stop-color="#16294d"/><stop offset="1" stop-color="#46618f"/></linearGradient>
+      <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9c0e2"/><stop offset="1" stop-color="#3c5684"/></linearGradient>
+      <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ba8d4"/><stop offset="1" stop-color="#213862"/></linearGradient>
+      <radialGradient id="warm"><stop offset="0" stop-color="#ffc46b" stop-opacity=".65"/><stop offset="1" stop-color="#ffc46b" stop-opacity="0"/></radialGradient>
+      <radialGradient id="moon"><stop offset="0" stop-color="#dfeaff" stop-opacity=".5"/><stop offset="1" stop-color="#dfeaff" stop-opacity="0"/></radialGradient>
+      <g id="spruce"><path d="M0-190 18-142 9-145 34-94 18-99 52-44 26-51 66 0H-66L-26-51-52-44-18-99-34-94-9-145-18-142Z" fill="#0f2038"/><path d="M0-190 18-142 9-145 0-160-12-143-18-142ZM34-94 18-99 4-108-20-97-34-94-20-118 0-124 22-116ZM52-44 26-51 2-62-28-50-52-44-34-70 0-78 36-69Z" fill="#c4d7f2" opacity=".85"/></g>
+    </defs>
+    <rect width="1600" height="900" fill="url(#sky)"/>
+    <g id="stars" fill="#fff"></g>
+    <circle cx="1270" cy="170" r="210" fill="url(#moon)"/><circle cx="1270" cy="170" r="44" fill="#f2f6ff"/><circle cx="1256" cy="160" r="8" fill="#d5dfF2"/><circle cx="1284" cy="184" r="11" fill="#d9e3f4"/>
+    <path d="M0 640C240 606 420 622 700 628S1250 604 1600 634V900H0Z" fill="url(#snow)"/>
+    <g fill="#142744"><path d="M0 640c60-26 130-18 190-30 70 12 130 4 190 18l-380 22Z"/><path d="M1180 620c70-18 150-10 210-22 70 14 140 8 210 22v22Z"/></g>
+    <g transform="translate(880 520)">
+      <ellipse cx="90" cy="130" rx="330" ry="120" fill="url(#warm)"/>
+      <path d="M0 40h190v92H0Z" fill="#3a2430"/><path d="M190 62h84v70h-84Z" fill="#2d1c28"/>
+      <path d="M-18 44 95-34l113 78Z" fill="#dce8fa"/><path d="M190 64l10-24h78l12 24Z" fill="#c9d9f2"/>
+      <path d="M140-30h22v42l-22-14Z" fill="#4a2f38"/><path d="M137-36h28v8h-28Z" fill="#eef4ff"/>
+      <g fill="#ffd38a"><path d="M24 66h38v32H24ZM126 66h38v32h-38ZM214 82h34v24h-34Z"/></g><path d="M80 70h30v62H80Z" fill="#7a3b2c"/>
+      <g stroke="#3a2430" stroke-width="3"><path d="M43 66v32M24 82h38M145 66v32M126 82h38M231 82v24"/></g>
+      <g id="smoke" fill="#c7d5ec"></g>
+    </g>
+    <use href="#spruce" x="700" y="660"/><use href="#spruce" transform="translate(620 668) scale(.78)"/><use href="#spruce" transform="translate(1262 662) scale(1.12)"/><use href="#spruce" transform="translate(1370 676) scale(.86)"/>
+    <path d="M0 742C300 690 560 734 860 726S1360 690 1600 734V900H0Z" fill="url(#near)"/>
+    <g stroke="#1a2c4b" stroke-width="7" stroke-linecap="round"><path d="M70 800v-74M210 788v-72M350 782v-70M490 782v-68"/><path d="M40 744C200 726 360 728 530 732M40 770C200 750 360 752 530 756" stroke-width="3" fill="none"/></g>
+    <g fill="#eef4ff"><ellipse cx="70" cy="725" rx="9" ry="5"/><ellipse cx="210" cy="715" rx="9" ry="5"/><ellipse cx="350" cy="711" rx="9" ry="5"/><ellipse cx="490" cy="713" rx="9" ry="5"/></g>
+    <use href="#spruce" transform="translate(180 856) scale(1.75)"/><use href="#spruce" transform="translate(1500 872) scale(2)"/>
+  </svg>
+  <div class="bar v"></div><div class="bar h"></div><div class="frame"></div>
+</main>
+<footer>
+  <h1>window-frost</h1>
+  <p>Wipe the glass. It freezes over again. <a href="https://github.com/NikitaChernenky/window-frost">Code on GitHub</a></p>
+  <label>Outside <input id="cold" type="range" min="-45" max="5" value="-28" aria-describedby="deg"> <output id="deg"></output></label>
+  <button id="again" type="button">Start over</button>
+</footer>
+<script type="module">
+import { frost } from "./window-frost.js";
+const glass = document.getElementById("glass");
+const seed = Number(new URLSearchParams(location.search).get("seed")) || undefined;
+const ice = frost(glass, { speed: 1.4, ...(seed && { seed }) });
+glass.insertBefore(ice.canvas, glass.querySelector(".bar"));
+
+const cold = document.getElementById("cold"), deg = document.getElementById("deg");
+let melting = 0;
+function setCold() {
+  const t = Number(cold.value);
+  deg.textContent = `${String(t).replace("-", "−")} °C`;
+  ice.options.speed = t >= 0 ? 0 : 0.15 + (-t / 22) ** 1.4;
+  ice.options.coverage = t >= 0 ? 0 : Math.min(0.95, 0.3 + -t / 60);
+  ice.options.regrow = 1200 + (45 + t) * 130;
+  clearInterval(melting);
+  if (t >= 0) melting = setInterval(() => { // above freezing, it lets go of the glass
+    for (let i = 0; i < 5; i++) ice.wipeAt(Math.random() * glass.clientWidth, Math.random() * glass.clientHeight, 30 + Math.random() * 40);
+  }, 40);
+}
+cold.addEventListener("input", setCold);
+setCold();
+document.getElementById("again").addEventListener("click", () => ice.clear());
+
+const ns = "http://www.w3.org/2000/svg";
+const dot = (parent, x, y, r, opacity) => {
+  const c = document.createElementNS(ns, "circle");
+  for (const [k, v] of Object.entries({ cx: x, cy: y, r, opacity })) c.setAttribute(k, v);
+  return parent.appendChild(c);
+};
+let n = 5;
+const rnd = () => (n = (n * 16807) % 2147483647) / 2147483647;
+for (let i = 0; i < 130; i++) dot(document.getElementById("stars"), rnd() * 1600, rnd() * 520, 0.6 + rnd() * 1.4, 0.25 + rnd() * 0.65);
+
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const puffs = Array.from({ length: 9 }, (_, i) => dot(document.getElementById("smoke"), 151, -44, 6, 0.25));
+(function drift(t) {
+  puffs.forEach((p, i) => {
+    const k = (t / 9000 + i / 9) % 1;
+    p.setAttribute("cx", 151 + k * 70 + Math.sin(k * 7 + i) * 7); p.setAttribute("cy", -42 - k * 190);
+    p.setAttribute("r", 6 + k * 24); p.setAttribute("opacity", 0.34 * (1 - k));
+  });
+  if (!calm) requestAnimationFrame(drift);
+})(0);
+</script>
+</body>
+</html>
