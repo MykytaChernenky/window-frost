@@ -1,0 +1,11 @@
+{
+  "name": "window-frost",
+  "version": "1.0.0",
+  "description": "Frost that grows across your web page. Wipe it off and it creeps back.",
+  "type": "module",
+  "exports": "./window-frost.js",
+  "files": ["window-frost.js"],
+  "scripts": { "test": "node --test" },
+  "license": "MIT",
+  "private": true
+}

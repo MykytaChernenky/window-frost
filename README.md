@@ -1,5 +1,7 @@
 # window-frost
 
+[![test](https://github.com/NikitaChernenky/window-frost/actions/workflows/test.yml/badge.svg)](https://github.com/NikitaChernenky/window-frost/actions/workflows/test.yml)
+
 Frost that grows across a web page. Wipe it off with a mouse or a finger and it creeps back.
 
 **[Try it](https://nikitachernenky.github.io/window-frost/)**
