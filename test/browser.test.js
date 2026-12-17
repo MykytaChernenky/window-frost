@@ -73,7 +73,8 @@ before(async () => {
 after(async () => {
   socket?.close(); server?.close();
   if (chrome) { const gone = new Promise((r) => chrome.once("exit", r)); chrome.kill(); await gone; }
-  rmSync(profile, { recursive: true, force: true, maxRetries: 5 });
+  // Chrome's helpers can still be writing as it closes. A leftover temporary folder is no reason to fail.
+  try { rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch {}
 });
 
 test("frost grows from bare glass, edges first", async () => {
