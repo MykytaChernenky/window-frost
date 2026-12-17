@@ -1,4 +1,4 @@
-/*! window-frost · MIT · https://github.com/NikitaChernenky/window-frost */
+/*! window-frost · MIT · https://github.com/MykytaChernenky/window-frost */
 
 const TAU = Math.PI * 2;
 const CELL = 3;             // size of one square of the "is there ice here?" grid, in CSS pixels

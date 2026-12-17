@@ -1,12 +1,12 @@
 # window-frost
 
-[![test](https://github.com/NikitaChernenky/window-frost/actions/workflows/test.yml/badge.svg)](https://github.com/NikitaChernenky/window-frost/actions/workflows/test.yml)
+[![test](https://github.com/MykytaChernenky/window-frost/actions/workflows/test.yml/badge.svg)](https://github.com/MykytaChernenky/window-frost/actions/workflows/test.yml)
 
 Frost that grows across a web page. Wipe it off with a mouse or a finger and it creeps back.
 
-**[Try it](https://nikitachernenky.github.io/window-frost/)**
+**[Try it](https://mykytachernenky.github.io/window-frost/)**
 
-[![Frost spreading over a farmhouse window, being wiped away, and growing back](preview.gif)](https://nikitachernenky.github.io/window-frost/)
+[![Frost spreading over a farmhouse window, being wiped away, and growing back](preview.gif)](https://mykytachernenky.github.io/window-frost/)
 
 One file, about 4 KB gzipped, no dependencies. It draws on a canvas laid over any element.
 
@@ -16,7 +16,7 @@ One file, about 4 KB gzipped, no dependencies. It draws on a canvas laid over an
 <div id="window">...</div>
 
 <script type="module">
-  import { frost } from "https://cdn.jsdelivr.net/gh/NikitaChernenky/window-frost@1/window-frost.js";
+  import { frost } from "https://cdn.jsdelivr.net/gh/MykytaChernenky/window-frost@1/window-frost.js";
   frost(document.getElementById("window"));
 </script>
 ```
